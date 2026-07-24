@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>25-Hour Interview Prep · CV + Agentic AI Engineer</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    /* neutrals — cool graphite, slight blue bias */
+    --bg: #EEF1F5;
+    --surface: #FBFCFD;
+    --surface-2: #E4E8EE;
+    --ink: #141C26;
+    --ink-soft: #47566A;
+    --ink-faint: #7A889A;
+    --line: #D3DAE3;
+    --line-soft: #E2E7EE;
+    /* signal (interactive) */
+    --signal: #2A5CC8;
+    --signal-soft: #2A5CC81a;
+    /* three tracks — meaningful, not decorative */
+    --vision: #B36421;   /* spectral / EO ochre */
+    --agentic: #12867F;  /* signal teal */
+    --spine: #5A5FA6;    /* production indigo */
+    --vision-wash: #B364210f;
+    --agentic-wash: #12867f0f;
+    --spine-wash: #5a5fa60f;
+    /* semantic */
+    --good: #1F7A57;
+    --warn: #A9741C;
+    --crit: #B23A2C;
+
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+    --serif: "Charter", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+
+    --maxw: 1080px;
+    --radius: 4px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1119;
+      --surface: #121B25;
+      --surface-2: #1A2531;
+      --ink: #E7ECF3;
+      --ink-soft: #A7B5C4;
+      --ink-faint: #697787;
+      --line: #253140;
+      --line-soft: #1C2734;
+      --signal: #6C9BF0;
+      --signal-soft: #6c9bf01f;
+      --vision: #D68C46;
+      --agentic: #35B3AB;
+      --spine: #9095DC;
+      --vision-wash: #d68c4614;
+      --agentic-wash: #35b3ab14;
+      --spine-wash: #9095dc14;
+      --good: #46B085;
+      --warn: #D2A24E;
+      --crit: #E27866;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #EEF1F5; --surface: #FBFCFD; --surface-2: #E4E8EE; --ink: #141C26;
+    --ink-soft: #47566A; --ink-faint: #7A889A; --line: #D3DAE3; --line-soft: #E2E7EE;
+    --signal: #2A5CC8; --signal-soft: #2A5CC81a;
+    --vision: #B36421; --agentic: #12867F; --spine: #5A5FA6;
+    --vision-wash: #B364210f; --agentic-wash: #12867f0f; --spine-wash: #5a5fa60f;
+    --good: #1F7A57; --warn: #A9741C; --crit: #B23A2C;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0B1119; --surface: #121B25; --surface-2: #1A2531; --ink: #E7ECF3;
+    --ink-soft: #A7B5C4; --ink-faint: #697787; --line: #253140; --line-soft: #1C2734;
+    --signal: #6C9BF0; --signal-soft: #6c9bf01f;
+    --vision: #D68C46; --agentic: #35B3AB; --spine: #9095DC;
+    --vision-wash: #d68c4614; --agentic-wash: #35b3ab14; --spine-wash: #9095dc14;
+    --good: #46B085; --warn: #D2A24E; --crit: #E27866;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--signal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 2px;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  .mono { font-family: var(--mono); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  /* ---------- hero ---------- */
+  header.hero {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(120% 140% at 85% -20%, var(--signal-soft), transparent 60%),
+      var(--surface);
+    overflow: hidden;
+  }
+  #grid { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; }
+  .hero .wrap { position: relative; padding-top: 54px; padding-bottom: 46px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--signal); font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .kicker .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--signal);
+    box-shadow: 0 0 0 4px var(--signal-soft);
+  }
+  h1 {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: clamp(30px, 5.4vw, 52px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0 0 16px;
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+  .lede {
+    font-size: clamp(17px, 2vw, 20px);
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 30px;
+  }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .metabar {
+    display: flex; flex-wrap: wrap; gap: 10px 12px;
+  }
+  .chip {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em;
+    padding: 7px 12px; border: 1px solid var(--line); border-radius: 100px;
+    background: var(--surface); color: var(--ink-soft);
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- progress ---------- */
+  .progress-strip {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .progress-strip .wrap {
+    display: flex; align-items: center; gap: 16px;
+    padding-top: 10px; padding-bottom: 10px; min-height: 52px;
+  }
+  .navlinks { display: flex; gap: 4px; flex-wrap: wrap; margin-right: auto; }
+  .navlinks a {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em;
+    color: var(--ink-soft); padding: 5px 9px; border-radius: 100px;
+    text-transform: uppercase; font-weight: 600;
+  }
+  .navlinks a:hover { background: var(--surface-2); text-decoration: none; color: var(--ink); }
+  .pmeter { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .pbar { width: 120px; height: 6px; border-radius: 100px; background: var(--surface-2); overflow: hidden; }
+  .pfill { height: 100%; width: 0%; background: var(--signal); border-radius: 100px; transition: width .3s ease; }
+  .pct { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); font-weight: 600; min-width: 78px; text-align: right; }
+
+  /* ---------- sections ---------- */
+  section { padding: 52px 0 8px; }
+  .section-head { margin-bottom: 26px; }
+  .section-head h2 {
+    font-family: var(--sans); font-weight: 800; font-size: clamp(22px, 3.4vw, 32px);
+    letter-spacing: -0.02em; margin: 8px 0 8px; line-height: 1.1; text-wrap: balance;
+  }
+  .section-head p { color: var(--ink-soft); max-width: 62ch; margin: 0; }
+
+  /* interview split banner */
+  .tracks2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 4px; }
+  @media (max-width: 720px) { .tracks2 { grid-template-columns: 1fr; } }
+  .track-card {
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    padding: 20px 20px 18px; position: relative; overflow: hidden;
+  }
+  .track-card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; }
+  .track-card.vision::before { background: var(--vision); }
+  .track-card.agentic::before { background: var(--agentic); }
+  .track-card h3 { font-family: var(--sans); font-size: 19px; font-weight: 750; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .track-card .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+  .track-card.vision .tag { color: var(--vision); }
+  .track-card.agentic .tag { color: var(--agentic); }
+  .track-card p { margin: 8px 0 0; color: var(--ink-soft); font-size: 15.5px; }
+  .track-card ul { margin: 12px 0 0; padding-left: 18px; font-size: 15px; color: var(--ink-soft); }
+  .track-card li { margin: 3px 0; }
+
+  /* budget bars */
+  .budget { display: grid; gap: 10px; margin-top: 8px; }
+  .brow { display: grid; grid-template-columns: 210px 1fr 52px; align-items: center; gap: 14px; }
+  @media (max-width: 640px){ .brow { grid-template-columns: 140px 1fr 44px; } }
+  .brow .blabel { font-family: var(--mono); font-size: 12.5px; color: var(--ink); font-weight: 600; }
+  .brow .btrack { display:block; font-size: 10px; letter-spacing:.08em; text-transform:uppercase; color: var(--ink-faint); font-weight:600; }
+  .btrough { height: 22px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+  .bfill { height: 100%; border-radius: 3px; }
+  .bfill.vision { background: var(--vision); }
+  .bfill.agentic { background: var(--agentic); }
+  .bfill.spine { background: var(--spine); }
+  .bfill.eval { background: var(--signal); }
+  .bhours { font-family: var(--mono); font-size: 13px; font-weight: 700; text-align: right; color: var(--ink); }
+
+  /* module blocks */
+  .module {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); margin: 16px 0; position: relative; overflow: hidden;
+  }
+  .module::before { content:""; position:absolute; left:0; top:0; bottom:0; width: 4px; }
+  .module.vision::before { background: var(--vision); }
+  .module.agentic::before { background: var(--agentic); }
+  .module.spine::before { background: var(--spine); }
+  .module.eval::before { background: var(--signal); }
+  .mhead {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 22px 16px 26px; border-bottom: 1px solid var(--line-soft);
+  }
+  .mcheck { margin-top: 3px; }
+  .mcheck input { width: 18px; height: 18px; accent-color: var(--signal); cursor: pointer; }
+  .mtitle { flex: 1; min-width: 0; }
+  .mtitle .meyebrow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom: 5px; }
+  .badge {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase;
+    font-weight: 700; padding: 2px 7px; border-radius: 3px;
+  }
+  .badge.vision { color: var(--vision); background: var(--vision-wash); }
+  .badge.agentic { color: var(--agentic); background: var(--agentic-wash); }
+  .badge.spine { color: var(--spine); background: var(--spine-wash); }
+  .badge.eval { color: var(--signal); background: var(--signal-soft); }
+  .mtitle h3 { font-family: var(--sans); font-size: 20px; font-weight: 750; letter-spacing: -0.015em; margin: 0; line-height: 1.15; }
+  .mhours {
+    font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    white-space: nowrap; padding: 4px 9px; border: 1px solid var(--line); border-radius: 100px;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .mbody { padding: 6px 22px 20px 26px; }
+  .block { margin-top: 18px; }
+  .block > .blabel {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    font-weight: 700; color: var(--ink-faint); display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  }
+  .block > .blabel::after { content:""; height:1px; flex:1; background: var(--line-soft); }
+  .must ul { margin: 0; padding-left: 20px; }
+  .must li { margin: 5px 0; color: var(--ink-soft); }
+  .must li b, .must li strong { color: var(--ink); font-weight: 600; }
+  code {
+    font-family: var(--mono); font-size: 0.86em;
+    background: var(--surface-2); padding: 1px 5px; border-radius: 3px; color: var(--ink);
+  }
+
+  /* Q&A */
+  .qa { border-left: 2px solid var(--line); padding-left: 16px; margin: 12px 0; }
+  .qa .q {
+    font-family: var(--sans); font-weight: 650; color: var(--ink); font-size: 15.5px;
+    display: flex; gap: 9px; margin-bottom: 4px;
+  }
+  .qa .q .qmark { font-family: var(--mono); color: var(--signal); font-weight: 700; flex-shrink: 0; }
+  .qa .a { font-size: 15.5px; color: var(--ink-soft); margin: 0 0 2px; }
+  .qa .a b, .qa .a strong { color: var(--ink); font-weight: 600; }
+
+  .gotcha {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--surface-2); border-radius: var(--radius); padding: 11px 14px; margin-top: 8px;
+    font-size: 14.5px; color: var(--ink-soft);
+  }
+  .gotcha .gm { color: var(--warn); font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing:.06em; flex-shrink:0; margin-top:2px; }
+  .gotcha b { color: var(--ink); font-weight: 600; }
+
+  /* tables */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 14px 0; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 560px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; background: var(--surface-2); }
+  tbody tr:last-child td { border-bottom: none; }
+  td b, td strong { color: var(--ink); font-weight: 600; }
+  td { color: var(--ink-soft); }
+  .metric-name { font-family: var(--mono); color: var(--ink); font-weight: 600; font-size: 13.5px; }
+  .tag-red { color: var(--crit); font-weight: 600; }
+
+  /* resource links */
+  .res { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 640px){ .res { grid-template-columns: 1fr; } }
+  .res li { font-size: 14.5px; padding: 3px 0; color: var(--ink-faint); display: flex; gap: 8px; }
+  .res li .rk { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing:.06em; color: var(--ink-faint); flex-shrink:0; padding-top:3px; min-width: 58px; }
+
+  /* flashcards */
+  .flash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 12px; }
+  .flash {
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    padding: 14px 16px; font-size: 14.5px;
+  }
+  .flash .ft { font-family: var(--sans); font-weight: 650; color: var(--ink); margin-bottom: 5px; font-size: 14.5px; }
+  .flash .fa { color: var(--ink-soft); }
+  .flash .fa b { color: var(--ink); font-weight: 600; }
+
+  /* callout */
+  .callout {
+    border: 1px solid var(--line); border-left: 4px solid var(--signal);
+    background: var(--surface); border-radius: var(--radius); padding: 16px 18px; margin: 16px 0;
+  }
+  .callout .ct { font-family: var(--mono); font-size: 11px; letter-spacing:.1em; text-transform:uppercase; color: var(--signal); font-weight:700; margin-bottom:6px; }
+  .callout p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .callout p + p { margin-top: 8px; }
+  .callout b { color: var(--ink); font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 26px 0 60px; color: var(--ink-faint); font-size: 13.5px; }
+  footer .wrap { display:flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer .mono { font-size: 12px; }
+
+  .lead-note {
+    font-size: 14px; color: var(--ink-faint); font-family: var(--mono);
+    border-top: 1px dashed var(--line); padding-top: 14px; margin-top: 30px;
+  }
+
+  /* hub integration bar */
+  .hubbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--surface);
+    position: relative; z-index: 5;
+  }
+  .hubbar .hublink {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .03em; font-weight: 600;
+    text-transform: uppercase; color: var(--ink-soft); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .hubbar .hublink:hover { color: var(--signal); text-decoration: none; }
+  .hubbar .theme-btn {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .03em; color: var(--ink-soft);
+    background: transparent; border: 1px solid var(--line); border-radius: 100px;
+    padding: 5px 12px; cursor: pointer;
+  }
+  .hubbar .theme-btn:hover { color: var(--ink); border-color: var(--ink-faint); }
+
+  /* password gate (cosmetic — content is public on a static host) */
+  body.locked { overflow: hidden; }
+  .gate {
+    position: fixed; inset: 0; z-index: 1000; background: var(--bg);
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .gate-box {
+    width: 100%; max-width: 360px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 30px 28px 26px;
+    display: flex; flex-direction: column; gap: 10px; text-align: left;
+    box-shadow: 0 12px 40px rgba(10,20,35,.14);
+  }
+  .gate-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--signal); font-weight: 700;
+  }
+  .gate-title { font-family: var(--sans); font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 0; color: var(--ink); }
+  .gate-sub { margin: 0 0 6px; font-size: 14.5px; color: var(--ink-soft); font-family: var(--serif); }
+  .gate-input {
+    font-family: var(--mono); font-size: 15px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px; width: 100%;
+  }
+  .gate-input:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; border-color: var(--signal); }
+  .gate-btn {
+    font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: #fff; background: var(--signal); border: none; border-radius: 6px; padding: 11px 14px; cursor: pointer;
+  }
+  .gate-btn:hover { filter: brightness(1.06); }
+  .gate-err { margin: 2px 0 0; font-family: var(--mono); font-size: 12.5px; color: var(--crit); }
+</style>
+</head>
+<body class="locked">
+
+<div id="gate" class="gate">
+  <form class="gate-box" id="gateForm" autocomplete="off">
+    <span class="gate-eyebrow">Protected</span>
+    <h1 class="gate-title">Interview prep</h1>
+    <p class="gate-sub">Enter the password to continue.</p>
+    <input type="password" id="gatePw" class="gate-input" placeholder="Password" aria-label="Password" autocomplete="current-password">
+    <button type="submit" class="gate-btn">Unlock</button>
+    <p class="gate-err" id="gateErr" hidden>Incorrect password — try again.</p>
+  </form>
+</div>
+
+<div class="hubbar">
+  <a class="hublink" href="/">&larr; mcdevitt.page</a>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">◐ Theme</button>
+</div>
+
+<header class="hero">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span>Interview Prep · 25 hours · 2 technical rounds</span>
+    <h1>Everything to know before both technical interviews.</h1>
+    <p class="lede">A focused cram for the <b>Computer Vision + Agentic AI Engineer</b> role — satellite CV (SAR &amp; EO), agentic systems, graph RAG, and the evaluation infrastructure that keeps them honest. Every module is scoped by <b>what you must know</b>, the <b>questions you'll likely get</b>, and the <b>gotchas that expose a shallow answer</b>.</p>
+    <div class="metabar">
+      <span class="chip"><b>25h</b> total budget</span>
+      <span class="chip"><b>Round 1</b> · Vision</span>
+      <span class="chip"><b>Round 2</b> · Agentic / LLM</span>
+      <span class="chip">Depth flag → <b>VLM evaluation</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-strip">
+  <div class="wrap">
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#plan">Plan</a>
+      <a href="#vision">Vision</a>
+      <a href="#agentic">Agentic</a>
+      <a href="#eval">Eval</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#vlm">VLM</a>
+      <a href="#system">System design</a>
+      <a href="#rapid">Rapid-fire</a>
+    </nav>
+    <div class="pmeter" title="Modules checked off">
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <span class="pct" id="pct">0 / 0 done</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ PLAN ============ -->
+  <section id="plan">
+    <div class="section-head">
+      <span class="eyebrow">How to spend the 25 hours</span>
+      <h2>Two interviews, one surface area</h2>
+      <p>This role is hybrid by design, so expect the rounds to split along its two halves. Prep the whole map — but know which room you're walking into.</p>
+    </div>
+
+    <div class="tracks2">
+      <div class="track-card vision">
+        <span class="tag">Round 1 — likely</span>
+        <h3>Vision / Perception</h3>
+        <p>Detection &amp; segmentation on <b>SAR and electro-optical satellite imagery</b>. The SAR angle is the differentiator — most candidates can't speak to it.</p>
+        <ul>
+          <li>Detection/segmentation architectures &amp; losses</li>
+          <li>Satellite specifics: bands, GSD, tiling, tiny/rotated objects</li>
+          <li>SAR physics: speckle, backscatter, polarization</li>
+          <li>Metrics: mAP, IoU, size-stratified AP</li>
+        </ul>
+      </div>
+      <div class="track-card agentic">
+        <span class="tag">Round 2 — likely</span>
+        <h3>Agentic / LLM Systems</h3>
+        <p>Tool-calling agents, RAG &amp; <b>graph RAG</b> (a stated differentiator), and the <b>eval infrastructure</b> that keeps them reliable in production.</p>
+        <ul>
+          <li>RAG pipeline + retrieval quality metrics</li>
+          <li>Graph RAG: when &amp; why it beats flat RAG</li>
+          <li>Agent design: tools, reflection, reliability</li>
+          <li>LLM/VLM-as-judge &amp; hallucination metrics</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block" style="margin-top:32px;">
+      <div class="blabel">Time budget · 25h</div>
+      <div class="budget">
+        <div class="brow"><span class="blabel">Detection &amp; segmentation<span class="btrack">vision</span></span><div class="btrough"><div class="bfill vision" style="width:20%"></div></div><span class="bhours">5.0h</span></div>
+        <div class="brow"><span class="blabel">Satellite + SAR/EO<span class="btrack">vision</span></span><div class="btrough"><div class="bfill vision" style="width:16%"></div></div><span class="bhours">4.0h</span></div>
+        <div class="brow"><span class="blabel">RAG &amp; graph RAG<span class="btrack">agentic</span></span><div class="btrough"><div class="bfill agentic" style="width:18%"></div></div><span class="bhours">4.5h</span></div>
+        <div class="brow"><span class="blabel">Agents &amp; tool calling<span class="btrack">agentic</span></span><div class="btrough"><div class="bfill agentic" style="width:12%"></div></div><span class="bhours">3.0h</span></div>
+        <div class="brow"><span class="blabel">Evaluation + VLM metrics<span class="btrack">eval — depth flag</span></span><div class="btrough"><div class="bfill eval" style="width:16%"></div></div><span class="bhours">4.0h</span></div>
+        <div class="brow"><span class="blabel">Forecasting / anomaly / NLP<span class="btrack">spine</span></span><div class="btrough"><div class="bfill spine" style="width:8%"></div></div><span class="bhours">2.0h</span></div>
+        <div class="brow"><span class="blabel">Production / MLOps<span class="btrack">spine</span></span><div class="btrough"><div class="bfill spine" style="width:6%"></div></div><span class="bhours">1.5h</span></div>
+        <div class="brow"><span class="blabel">Rapid-fire + system design<span class="btrack">both</span></span><div class="btrough"><div class="bfill eval" style="width:4%"></div></div><span class="bhours">1.0h</span></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="ct">Framing that wins points</div>
+      <p>This role's pitch is <b>"AI that reasons across heterogeneous data and acts on its own."</b> When you answer, connect vision outputs to downstream reasoning: detections become structured evidence an agent reasons over, retrieval grounds its claims, and evaluation is what makes any of it trustworthy in production. Interviewers for a hybrid role reward candidates who see the whole loop, not one silo.</p>
+    </div>
+  </section>
+
+  <!-- ============ VISION ============ -->
+  <section id="vision">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--vision)">Round 1 · 9h</span>
+      <h2>Vision on satellite imagery</h2>
+      <p>Know the architectures cold, but the differentiator is speaking fluently about <em>overhead</em> imagery and <em>SAR</em> — where standard CV intuitions break.</p>
+    </div>
+
+    <!-- M1 -->
+    <article class="module vision" id="m1">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m1" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge vision">Vision</span><span class="eyebrow">Module 01</span></div>
+          <h3>Detection &amp; segmentation architectures</h3>
+        </div>
+        <span class="mhours">2.5h</span>
+      </div>
+      <div class="mbody">
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>Two-stage vs one-stage:</b> Faster R-CNN (region proposals → refine, accurate/slower) vs YOLO/RetinaNet (dense, single pass, fast). <b>RetinaNet</b> introduced <b>focal loss</b> to fix foreground/background imbalance.</li>
+            <li><b>Transformer detectors:</b> DETR (set prediction + bipartite matching, no NMS/anchors), Deformable DETR / DINO (faster convergence), <b>Grounding DINO</b> (open-vocabulary, text-prompted detection — relevant for "reason across data").</li>
+            <li><b>Segmentation types:</b> semantic (per-pixel class) vs instance (per-object masks, Mask R-CNN) vs panoptic (both). <b>U-Net</b> remains the workhorse for overhead/dense-prediction. <b>SAM / SAM2</b> for promptable, zero-shot masks.</li>
+            <li><b>Anchors vs anchor-free</b> (FCOS, CenterNet); <b>NMS</b> and why DETR removes it.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Why does focal loss help detection?</div><p class="a">Dense detectors evaluate ~100k candidate locations, almost all background. Cross-entropy lets easy negatives dominate the gradient. Focal loss down-weights easy examples via <code>(1-p)^γ</code>, so hard positives drive learning. <b>Tie-in:</b> matters even more on satellite scenes where objects are sparse in a huge frame.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>One-stage or two-stage for a new detection problem?</div><p class="a">Depends on constraints: two-stage for max accuracy on hard/small objects with loose latency; one-stage (YOLO) when you need real-time or edge inference. For satellite I'd start with a strong one-stage + tiling, then benchmark a two-stage or oriented detector on small-object AP before committing.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Explain Mask R-CNN's addition over Faster R-CNN.</div><p class="a">A parallel mask branch (small FCN) per RoI, plus <b>RoIAlign</b> replacing RoIPool to fix quantization misalignment that hurts pixel-accurate masks.</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>Don't say "NMS" for DETR — it uses <b>bipartite (Hungarian) matching</b> at training time to assign one prediction per GT, which is why it needs no NMS at inference. Confusing the two signals shallowness.</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">repo</span><a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO (docs + code)</a></li>
+            <li><span class="rk">paper</span><a href="https://arxiv.org/abs/1708.02002">Focal Loss / RetinaNet (1708.02002)</a></li>
+            <li><span class="rk">paper</span><a href="https://arxiv.org/abs/2005.12872">DETR (2005.12872)</a></li>
+            <li><span class="rk">paper</span><a href="https://arxiv.org/abs/1703.06870">Mask R-CNN (1703.06870)</a></li>
+            <li><span class="rk">repo</span><a href="https://github.com/facebookresearch/segment-anything">Segment Anything (SAM)</a></li>
+            <li><span class="rk">repo</span><a href="https://github.com/IDEA-Research/GroundingDINO">Grounding DINO</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- M2 -->
+    <article class="module vision" id="m2">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m2" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge vision">Vision</span><span class="eyebrow">Module 02</span></div>
+          <h3>Satellite / remote-sensing specifics (EO)</h3>
+        </div>
+        <span class="mhours">2.0h</span>
+      </div>
+      <div class="mbody">
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>Beyond RGB:</b> multispectral bands (NIR, SWIR, red-edge), band math like <b>NDVI</b> = (NIR−Red)/(NIR+Red). ImageNet-pretrained RGB backbones don't accept 4+ channels — you adapt the first conv or pretrain.</li>
+            <li><b>GSD (ground sample distance):</b> meters/pixel — sets what's even detectable. Objects are often <b>tiny</b> (a car = a few pixels).</li>
+            <li><b>Tiling:</b> scenes are 10k×10k+; you tile with overlap, run inference, then stitch and de-duplicate detections across seams in geo-coordinates.</li>
+            <li><b>Oriented / rotated boxes:</b> overhead objects have no canonical "up" — ships, planes at any angle → oriented bounding boxes (OBB) + rotated IoU.</li>
+            <li><b>Georeferencing:</b> pixel → lat/long via geotransform; formats GeoTIFF / COG; tooling <code>rasterio</code>, <code>GDAL</code>, <code>torchgeo</code>.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>How do you detect very small objects in large scenes?</div><p class="a">Tile with overlap to raise effective resolution; use high-res feature maps / FPN levels; anchor scales tuned small; avoid aggressive downsampling; test-time augmentation; and evaluate with <b>size-stratified AP</b> so small-object performance is visible, not hidden in the mean.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>What breaks when you move an ImageNet model to satellite data?</div><p class="a">Channel mismatch (multispectral), scale/orientation priors don't hold, domain gap in texture/color statistics, and label scarcity. Fixes: adapt input stem, retrain normalization, use geospatial foundation-model backbones, heavy domain-appropriate augmentation.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>What's a subtle data-leakage risk with tiled imagery?</div><p class="a">Adjacent tiles from the same scene landing in both train and test — spatial autocorrelation leaks. Split by <b>scene/geography</b>, not by random tile.</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>Standard augmentations can be <b>invalid</b>: arbitrary rotation is realistic for overhead (good), but color jitter on calibrated multispectral bands can destroy physically meaningful signal. Know which augs respect the sensor.</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">repo</span><a href="https://github.com/microsoft/torchgeo">TorchGeo</a></li>
+            <li><span class="rk">docs</span><a href="https://rasterio.readthedocs.io/">rasterio</a></li>
+            <li><span class="rk">data</span><a href="https://captain-whu.github.io/DOTA/">DOTA (oriented aerial detection)</a></li>
+            <li><span class="rk">data</span><a href="http://xviewdataset.org/">xView</a></li>
+            <li><span class="rk">data</span><a href="https://spacenet.ai/">SpaceNet</a></li>
+            <li><span class="rk">list</span><a href="https://github.com/satellite-image-deep-learning/techniques">satellite-image-deep-learning</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- M3 -->
+    <article class="module vision" id="m3">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m3" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge vision">Vision</span><span class="eyebrow">Module 03 · differentiator</span></div>
+          <h3>SAR — synthetic aperture radar</h3>
+        </div>
+        <span class="mhours">2.5h</span>
+      </div>
+      <div class="mbody">
+        <div class="callout" style="margin-top:4px;">
+          <div class="ct">Why this module earns its hours</div>
+          <p>SAR is named explicitly in the JD and is where most CV candidates go quiet. Being able to explain speckle, backscatter, and polarization — and how they change your modeling — is a strong, memorable signal.</p>
+        </div>
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>What SAR buys you:</b> active radar sensor → <b>all-weather, day/night, cloud-penetrating</b>. It measures backscattered microwave energy, not reflected sunlight.</li>
+            <li><b>Backscatter:</b> pixel intensity = how much energy returned. Driven by surface roughness, geometry, moisture, and material — metal/urban is bright, calm water is dark.</li>
+            <li><b>Speckle:</b> grainy salt-and-pepper noise from coherent interference. It's <b>multiplicative</b>, not additive Gaussian — so denoising/normalization differs. Filters: Lee, Refined Lee, Frost; or multi-looking.</li>
+            <li><b>Polarization:</b> HH/HV/VH/VV channels carry different physical info; multi-pol acts like SAR's "spectral bands."</li>
+            <li><b>Geometry distortions:</b> foreshortening, layover, radar shadow — range-based, not perspective like optical.</li>
+            <li><b>Complex data:</b> SAR is natively complex-valued (amplitude + phase); phase enables interferometry (InSAR) for elevation/deformation.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Why can't you treat a SAR image like a grayscale photo?</div><p class="a">Different formation physics: multiplicative speckle (not Gaussian), intensity from backscatter not albedo, geometric distortions (layover/shadow), and single-channel (or complex) data. So denoising, normalization (often dB scaling), augmentation, and pretrained-backbone choices all change.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>How would you handle speckle before training?</div><p class="a">Options: apply a speckle filter (Refined Lee) or multi-looking to trade resolution for smoothness; convert to dB; or let a CNN learn robustness with speckle-aware augmentation. Trade-off: filtering can blur small targets you care about — validate on small-object recall.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>What's a good starting task/dataset?</div><p class="a">SAR ship detection on <b>SSDD</b> or <b>HRSID</b>, or vessel detection on <b>Sentinel-1</b> (free, global). Well-scoped, high signal-to-clutter, good for demonstrating the pipeline.</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>If asked about fusing SAR + EO: they're <b>complementary</b> (SAR = structure/all-weather, EO = spectral/interpretable). Naming registration/co-alignment as the hard part — and the domain gap when transferring a model between them — shows real depth.</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">data</span><a href="https://github.com/chaozhong2010/HRSID">HRSID (SAR ship detection)</a></li>
+            <li><span class="rk">data</span><a href="https://dataspace.copernicus.eu/">Copernicus / Sentinel-1</a></li>
+            <li><span class="rk">read</span><a href="https://sar.jpl.nasa.gov/">NASA/JPL SAR basics</a></li>
+            <li><span class="rk">tool</span><a href="https://step.esa.int/main/toolboxes/snap/">ESA SNAP (SAR processing)</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- M4 -->
+    <article class="module vision" id="m4">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m4" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge vision">Vision</span><span class="eyebrow">Module 04</span></div>
+          <h3>Foundation models, losses &amp; training craft</h3>
+        </div>
+        <span class="mhours">2.0h</span>
+      </div>
+      <div class="mbody">
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>Geospatial foundation models:</b> Prithvi (IBM/NASA), SatMAE, Clay, and DINOv2/DINOv3 backbones — self-supervised (MAE, contrastive) pretraining on unlabeled imagery for label-efficient downstream fine-tuning.</li>
+            <li><b>Losses:</b> focal (imbalance), <b>Dice / Tversky</b> (segmentation imbalance), IoU/GIoU/DIoU/CIoU (box regression), contrastive/InfoNCE (CLIP-style), label smoothing.</li>
+            <li><b>Training craft:</b> transfer learning + progressive unfreezing, warmup + cosine LR, mixed precision (AMP), gradient accumulation/checkpointing, EMA weights, augmentation (Mosaic/MixUp/CutMix — with the SAR/multispectral caveats above).</li>
+            <li><b>Label scarcity:</b> semi-/weakly-supervised, active learning, pseudo-labeling — huge for overhead where labels are expensive.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Why use a self-supervised geospatial backbone?</div><p class="a">Labels are scarce and expensive in remote sensing; SSL exploits abundant unlabeled imagery to learn domain-appropriate features, cutting labeled data needed downstream and closing the ImageNet domain gap. Show the <b>label-efficiency curve</b> as evidence.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Dice vs cross-entropy for segmentation?</div><p class="a">Cross-entropy is per-pixel and gets dominated by the majority (background) class; Dice optimizes overlap directly and handles imbalance better. Common practice: a <b>combined</b> CE + Dice loss for stability plus overlap sensitivity.</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>Don't over-claim foundation models. Be ready to say when a <b>simple U-Net trained from scratch</b> wins — small, homogeneous datasets or very domain-specific sensors where the FM's pretraining distribution doesn't transfer.</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">model</span><a href="https://huggingface.co/ibm-nasa-geospatial">Prithvi (IBM-NASA, HF)</a></li>
+            <li><span class="rk">model</span><a href="https://github.com/Clay-foundation/model">Clay foundation model</a></li>
+            <li><span class="rk">repo</span><a href="https://github.com/facebookresearch/dinov2">DINOv2</a></li>
+            <li><span class="rk">paper</span><a href="https://arxiv.org/abs/2111.06377">Masked Autoencoders / MAE (2111.06377)</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ AGENTIC ============ -->
+  <section id="agentic">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--agentic)">Round 2 · 7.5h</span>
+      <h2>Agentic AI, RAG &amp; graph RAG</h2>
+      <p>Graph RAG is called a core differentiator, and eval infrastructure is called out as what keeps agents reliable. Be able to design these, not just name them.</p>
+    </div>
+
+    <!-- M5 -->
+    <article class="module agentic" id="m5">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m5" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge agentic">Agentic</span><span class="eyebrow">Module 05</span></div>
+          <h3>RAG fundamentals</h3>
+        </div>
+        <span class="mhours">2.0h</span>
+      </div>
+      <div class="mbody">
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>Pipeline:</b> chunk → embed → index → <b>retrieve → rerank → generate</b>. Each stage has failure modes.</li>
+            <li><b>Retrieval types:</b> dense (embeddings), sparse (BM25), and <b>hybrid</b> (fuse both, e.g. reciprocal-rank fusion). Cross-encoder <b>rerankers</b> re-score top-k for precision.</li>
+            <li><b>Chunking:</b> size vs. context trade-off; semantic/structure-aware chunking; overlap to avoid boundary loss.</li>
+            <li><b>Vector stores:</b> FAISS, pgvector, Qdrant, Weaviate; ANN indexes (HNSW, IVF).</li>
+            <li><b>Failure modes:</b> retrieval miss, context stuffing, chunk-boundary loss, hallucination under weak retrieval, stale index.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Your RAG system hallucinates. How do you debug it?</div><p class="a">Isolate the stage. Measure <b>retrieval</b> first (context precision/recall — is the answer even in the retrieved chunks?). If retrieval is fine, it's a <b>generation/grounding</b> issue → tighten the prompt, add citations, lower temperature, or add a faithfulness check. Never fix generation before confirming retrieval.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Why add a reranker if you already have embeddings?</div><p class="a">Bi-encoder retrieval is fast but approximate — it embeds query and doc independently. A cross-encoder reranker jointly attends to query+doc for far better relevance, but is too slow to run over the whole corpus. So: cheap recall (retrieve top-100) → expensive precision (rerank to top-5).</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>When asked to improve a RAG system, resist jumping to "a bigger model." Most wins are in <b>retrieval quality</b> — chunking, hybrid search, reranking, metadata filtering — not the generator.</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">docs</span><a href="https://docs.llamaindex.ai/">LlamaIndex</a></li>
+            <li><span class="rk">eval</span><a href="https://github.com/explodinggradients/ragas">RAGAS</a></li>
+            <li><span class="rk">tool</span><a href="https://github.com/facebookresearch/faiss">FAISS</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- M6 -->
+    <article class="module agentic" id="m6">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m6" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge agentic">Agentic</span><span class="eyebrow">Module 06 · differentiator</span></div>
+          <h3>Graph RAG</h3>
+        </div>
+        <span class="mhours">2.0h</span>
+      </div>
+      <div class="mbody">
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>The problem it solves:</b> flat vector RAG retrieves locally-similar chunks. It fails at <b>multi-hop</b> ("how is A connected to C?") and <b>global</b> ("summarize themes across the whole corpus") questions.</li>
+            <li><b>How it works:</b> LLM extracts <b>entities + relationships</b> into a knowledge graph; retrieval traverses the graph (and/or hybrid graph+vector). Microsoft GraphRAG adds <b>community detection</b> (Leiden) + pre-generated <b>community summaries</b> for global queries.</li>
+            <li><b>Local vs global search:</b> local = entity-neighborhood for specific questions; global = map-reduce over community summaries for corpus-wide questions.</li>
+            <li><b>Cost:</b> graph construction is LLM-heavy and expensive up front — a real trade-off to acknowledge.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Give a concrete query where graph RAG beats vector RAG.</div><p class="a">"Which suppliers are indirectly exposed to a port closure?" needs chaining supplier → component → port relationships across documents. Vector search finds text <em>about</em> ports or suppliers but can't traverse the connection. The graph walks the path.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>When is graph RAG <em>not</em> worth it?</div><p class="a">When queries are lookup-style ("what's the return policy?") and the corpus lacks rich entity relationships — you pay heavy construction cost for no reasoning benefit. Use flat/hybrid RAG. Being able to say "no" here is a maturity signal.</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>Graph quality is bounded by <b>extraction quality</b>. If entity/relation extraction is noisy, the graph misleads. Mention validation, entity resolution/dedup, and schema constraints — not just "an LLM builds the graph."</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">repo</span><a href="https://github.com/microsoft/graphrag">Microsoft GraphRAG</a></li>
+            <li><span class="rk">paper</span><a href="https://arxiv.org/abs/2404.16130">GraphRAG paper (2404.16130)</a></li>
+            <li><span class="rk">docs</span><a href="https://neo4j.com/labs/genai-ecosystem/">Neo4j GenAI / graph</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- M7 -->
+    <article class="module agentic" id="m7">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m7" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge agentic">Agentic</span><span class="eyebrow">Module 07</span></div>
+          <h3>Agents &amp; tool-calling reliability</h3>
+        </div>
+        <span class="mhours">2.0h</span>
+      </div>
+      <div class="mbody">
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>Core loop:</b> tool/function calling, <b>ReAct</b> (interleave reasoning + actions), planning, reflection/self-critique, memory. Multi-agent orchestration (planner/worker, debate).</li>
+            <li><b>Structured outputs:</b> JSON-schema-constrained tool calls; validate + retry on schema mismatch (don't parse free text).</li>
+            <li><b>Reliability:</b> step/budget caps, timeouts, retries with backoff, guardrails, idempotent tools, human-in-the-loop for high-stakes actions, tracing every step.</li>
+            <li><b>When NOT to use an agent:</b> if a fixed pipeline works, prefer it — agents add latency, cost, and failure surface. Reach for autonomy only when the path is genuinely dynamic.</li>
+            <li><b>Frameworks:</b> LangGraph (stateful graphs), the Claude Agent SDK; and when to hand-roll instead.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>How do you stop an agent looping forever or going off the rails?</div><p class="a">Hard limits (max steps, token/$ budget, wall-clock), loop/repeat detection, validated tool schemas so bad calls fail fast, a critic/verifier step, and human approval gates on irreversible actions. Plus full tracing so you can see <em>where</em> it drifted.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Agent vs. deterministic pipeline — how do you choose?</div><p class="a">Default to the simplest thing that works. Use a pipeline when steps are known; add agentic autonomy only when the required steps depend on intermediate results (dynamic routing, open-ended tool selection). Autonomy is a cost you justify, not a default.</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>"High agency, low ego" is in the JD — but on reliability, the strong answer is <b>constrained</b> autonomy. Show you'd bound and observe an agent, not that you'd let it run free.</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">docs</span><a href="https://langchain-ai.github.io/langgraph/">LangGraph</a></li>
+            <li><span class="rk">read</span><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building Effective Agents</a></li>
+            <li><span class="rk">paper</span><a href="https://arxiv.org/abs/2210.03629">ReAct (2210.03629)</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- M8 -->
+    <article class="module spine" id="m8">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m8" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge spine">Spine</span><span class="eyebrow">Module 08</span></div>
+          <h3>Forecasting, anomaly detection &amp; sentiment</h3>
+        </div>
+        <span class="mhours">2.0h</span>
+      </div>
+      <div class="mbody">
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>Forecasting baselines you must beat:</b> naïve / seasonal-naïve, ARIMA/SARIMA, exponential smoothing, Prophet. DL: DeepAR, Temporal Fusion Transformer; foundation models TimesFM, Chronos, Moirai. <b>Gradient-boosted trees on lag features</b> is often the production winner.</li>
+            <li><b>Demand specifics:</b> hierarchical/grouped series, intermittent demand, cold-start, promotions/holidays as exogenous features.</li>
+            <li><b>Anomaly detection:</b> statistical (STL residuals, z-score), Isolation Forest, autoencoder reconstruction error, forecasting-residual methods. Beware imbalance → use PR-AUC.</li>
+            <li><b>Sentiment:</b> fine-tuned encoders (RoBERTa) vs. LLM zero/few-shot; aspect-based sentiment; sarcasm/domain drift; calibration.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>Why report MASE instead of MAPE?</div><p class="a">MAPE explodes near zero and is undefined at zero — bad for intermittent demand. <b>MASE</b> scales error against the naïve forecast: &lt;1 means you beat naïve, &gt;1 means you don't. It's scale-free and honest across series.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>First thing you build for a new forecasting problem?</div><p class="a">The <b>seasonal-naïve baseline</b> and a proper backtest (rolling-origin / time-series CV — never random shuffle). Everything is measured as lift over that baseline.</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>Never use random k-fold CV on time series — it leaks the future into the past. Use <b>rolling/expanding-window</b> validation. Interviewers plant this trap often.</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">repo</span><a href="https://github.com/Nixtla/statsforecast">Nixtla statsforecast</a></li>
+            <li><span class="rk">model</span><a href="https://github.com/amazon-science/chronos-forecasting">Chronos (TS foundation model)</a></li>
+            <li><span class="rk">book</span><a href="https://otexts.com/fpp3/">Forecasting: Principles &amp; Practice</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ EVAL ============ -->
+  <section id="eval">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--signal)">Depth flag · 4h</span>
+      <h2>Evaluation infrastructure</h2>
+      <p>The JD says eval is "what keeps them reliable." Treat evaluation as a design skill: golden sets, LLM-as-judge with bias controls, offline vs. online, and drift monitoring.</p>
+    </div>
+
+    <article class="module eval" id="m9">
+      <div class="mhead">
+        <label class="mcheck"><input type="checkbox" data-mod="m9" aria-label="Mark module done"></label>
+        <div class="mtitle">
+          <div class="meyebrow"><span class="badge eval">Eval</span><span class="eyebrow">Module 09</span></div>
+          <h3>Evaluating LLM &amp; agentic systems</h3>
+        </div>
+        <span class="mhours">2.0h</span>
+      </div>
+      <div class="mbody">
+        <div class="block must">
+          <div class="blabel">Must know</div>
+          <ul>
+            <li><b>LLM-as-judge modes:</b> single-answer grading (rubric score), <b>pairwise</b> comparison (more reliable than absolute scores), reference-guided grading.</li>
+            <li><b>Judge biases to control:</b> <b>position</b> bias (swap A/B, average), <b>verbosity</b> bias (longer ≠ better), <b>self-enhancement</b> bias (models favor own outputs). Validate the judge against human labels (Cohen's κ) before trusting it.</li>
+            <li><b>Offline vs online:</b> golden/regression sets + CI gates offline; A/B tests, guardrail metrics, and user-signal online. Watch for <b>eval drift</b>.</li>
+            <li><b>RAG eval (RAGAS):</b> retrieval (context precision/recall, MRR, NDCG) vs. generation (faithfulness, answer relevance) vs. end-to-end correctness.</li>
+            <li><b>Observability:</b> tracing every step (LangSmith, Langfuse, Arize Phoenix) so failures are diagnosable.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="blabel">Likely questions</div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>How do you trust an LLM judge?</div><p class="a">Calibrate it: build a human-labeled set, measure judge-vs-human agreement, use pairwise + position-swapping to cancel bias, keep rubrics explicit, and prefer reference-guided grading. Report agreement as a number — an uncalibrated judge is a vibe, not a metric.</p></div>
+          <div class="qa"><div class="q"><span class="qmark">Q</span>How do you evaluate an agent that takes multi-step actions?</div><p class="a">Beyond final-answer correctness: <b>task success rate</b>, tool-call correctness, trajectory/step efficiency, cost/latency per task, and failure taxonomy. Use trace-level eval, and freeze a regression suite so changes don't silently degrade behavior.</p></div>
+        </div>
+        <div class="gotcha"><span class="gm">Gotcha</span><span>Don't conflate retrieval and generation quality. A RAG system can have perfect faithfulness to <em>wrong</em> retrieved context. Always evaluate the two stages separately before end-to-end.</span></div>
+        <div class="block">
+          <div class="blabel">Resources</div>
+          <ul class="res">
+            <li><span class="rk">eval</span><a href="https://github.com/explodinggradients/ragas">RAGAS metrics</a></li>
+            <li><span class="rk">tool</span><a href="https://github.com/langfuse/langfuse">Langfuse (tracing)</a></li>
+            <li><span class="rk">tool</span><a href="https://github.com/Arize-ai/phoenix">Arize Phoenix</a></li>
+            <li><span class="rk">paper</span><a href="https://arxiv.org/abs/2306.05685">MT-Bench / LLM-as-judge (2306.05685)</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ METRICS ============ -->
+  <section id="metrics">
+    <div class="section-head">
+      <span class="eyebrow">Reference · memorize the columns</span>
+      <h2>Metrics you must be able to define</h2>
+      <p>For each: what it measures, and the trap that exposes whether you actually understand it.</p>
+    </div>
+
+    <span class="eyebrow" style="color:var(--vision)">Detection &amp; segmentation</span>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Measures</th><th>Watch for</th></tr></thead>
+        <tbody>
+          <tr><td class="metric-name">IoU</td><td>Overlap of pred vs. GT box/mask</td><td>Threshold choice drives every downstream number</td></tr>
+          <tr><td class="metric-name">Precision / Recall</td><td>False positives vs. false negatives</td><td>Report both; one alone lies</td></tr>
+          <tr><td class="metric-name">AP / mAP</td><td>Area under P–R curve, avg over classes</td><td class="tag-red">mAP@0.5 (VOC) vs mAP@[.5:.95] (COCO) — know which</td></tr>
+          <tr><td class="metric-name">AP<sub>small/med/large</sub></td><td>AP stratified by object size</td><td>Critical for satellite — small-AP is where you're judged</td></tr>
+          <tr><td class="metric-name">Dice / F1</td><td>Mask overlap</td><td>Standard for U-Net / dense prediction</td></tr>
+          <tr><td class="metric-name">Panoptic Quality</td><td>Recognition × segmentation quality</td><td>Only for panoptic tasks</td></tr>
+          <tr><td class="metric-name">Rotated IoU</td><td>IoU for oriented boxes</td><td>Needed for aerial OBB detection</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="eyebrow" style="color:var(--spine)">Forecasting &amp; classification</span>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Use</th><th>Watch for</th></tr></thead>
+        <tbody>
+          <tr><td class="metric-name">MAE / RMSE</td><td>Absolute error (RMSE punishes outliers)</td><td>Scale-dependent — can't compare across series</td></tr>
+          <tr><td class="metric-name">MAPE / sMAPE</td><td>Percentage error</td><td class="tag-red">Breaks near/at zero</td></tr>
+          <tr><td class="metric-name">MASE</td><td>Error scaled vs. naïve forecast</td><td>The honest, scale-free choice; &lt;1 beats naïve</td></tr>
+          <tr><td class="metric-name">Pinball loss</td><td>Quantile / probabilistic forecast</td><td>Pair with interval coverage</td></tr>
+          <tr><td class="metric-name">ROC-AUC vs PR-AUC</td><td>Ranking quality</td><td class="tag-red">Use PR-AUC on rare positives (anomalies)</td></tr>
+          <tr><td class="metric-name">F1 (macro/weighted)</td><td>Balanced precision–recall</td><td>Macro vs weighted changes the story on imbalance</td></tr>
+          <tr><td class="metric-name">ECE / calibration</td><td>Are confidences trustworthy?</td><td>High accuracy can still be badly calibrated</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ VLM ============ -->
+  <section id="vlm">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--signal)">Your depth flag · study this hardest</span>
+      <h2>Vision-language model evaluation</h2>
+      <p>Open-ended multimodal outputs make eval genuinely hard. Structure your answer: task-specific metrics → judge-based eval → hallucination → holistic benchmarks.</p>
+    </div>
+
+    <span class="eyebrow">1 · Task-specific automated metrics</span>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Task</th><th>Metric</th><th>What / why</th></tr></thead>
+        <tbody>
+          <tr><td>Captioning</td><td class="metric-name">CIDEr</td><td>TF-IDF-weighted n-gram consensus — the captioning standard</td></tr>
+          <tr><td>Captioning</td><td class="metric-name">SPICE</td><td>Scene-graph (objects/attributes/relations) — best semantic correlation</td></tr>
+          <tr><td>Captioning</td><td class="metric-name">METEOR</td><td>Synonym/stem-aware; better than BLEU for single refs</td></tr>
+          <tr><td>Caption / align</td><td class="metric-name">CLIPScore</td><td><b>Reference-free</b> image–text alignment — use when no gold caption</td></tr>
+          <tr><td>VQA</td><td class="metric-name">VQA accuracy</td><td>Soft accuracy: min(matches/3, 1) over 10 human answers</td></tr>
+          <tr><td>Grounding</td><td class="metric-name">Acc@IoU (e.g. @0.5)</td><td>Did the box for a referring phrase hit the referent? (RefCOCO)</td></tr>
+          <tr><td>Retrieval</td><td class="metric-name">Recall@K</td><td>R@1/5/10, median rank — CLIP-style image↔text retrieval</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="eyebrow">2 · LLM/VLM-as-judge</span>
+    <p style="color:var(--ink-soft); max-width:64ch; font-size:15.5px;">N-gram metrics miss semantics, so judge-based eval is now standard: single-answer grading, <b>pairwise</b> comparison (more reliable), and reference-guided grading. Control the same biases as text eval — <b>position, verbosity, self-enhancement</b> — and validate against human labels before scaling.</p>
+
+    <span class="eyebrow">3 · Hallucination &amp; faithfulness (VLM-specific)</span>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Metric / bench</th><th>Measures</th></tr></thead>
+        <tbody>
+          <tr><td class="metric-name">POPE</td><td>Object hallucination via polling ("Is there a {object}?") — accuracy / precision / recall / F1 / yes-ratio</td></tr>
+          <tr><td class="metric-name">CHAIR (CHAIRi / CHAIRs)</td><td>Fraction of mentioned objects <b>not</b> in the image — classic caption-hallucination metric</td></tr>
+          <tr><td class="metric-name">HallusionBench</td><td>Visual illusions + language-prior hallucination traps</td></tr>
+          <tr><td class="metric-name">MMHal-Bench</td><td>Targeted hallucination across question types</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="eyebrow">4 · Holistic benchmarks (know the landscape)</span>
+    <div class="flash-grid" style="margin-top:12px;">
+      <div class="flash"><div class="ft">MMMU</div><div class="fa">College-level, multi-discipline multimodal reasoning — the current "hard" bar.</div></div>
+      <div class="flash"><div class="ft">MMBench / SEED-Bench</div><div class="fa">Broad capability grids; robustness tricks like <b>circular eval</b> to defeat option-position guessing.</div></div>
+      <div class="flash"><div class="ft">MME</div><div class="fa">Separate <b>perception</b> and <b>cognition</b> subscores.</div></div>
+      <div class="flash"><div class="ft">DocVQA / ChartQA / AI2D</div><div class="fa">Reading text, charts, diagrams — reasoning over heterogeneous visual data.</div></div>
+      <div class="flash"><div class="ft">MathVista</div><div class="fa">Visual mathematical reasoning.</div></div>
+      <div class="flash"><div class="ft">LMMs-Eval / VLMEvalKit</div><div class="fa">The frameworks that <b>run</b> these suites reproducibly — name one you'd use.</div></div>
+    </div>
+
+    <div class="callout">
+      <div class="ct">The one-liner to land</div>
+      <p>"There's no single VLM metric — I'd combine <b>task-specific automated metrics</b> for regression tracking, a <b>calibrated LLM judge</b> for open-ended quality, explicit <b>hallucination metrics</b> like POPE/CHAIR because faithfulness is safety-critical on satellite imagery, and a <b>holistic benchmark</b> like MMMU for capability — then wire it into CI so nothing regresses silently."</p>
+    </div>
+  </section>
+
+  <!-- ============ SYSTEM DESIGN ============ -->
+  <section id="system">
+    <div class="section-head">
+      <span class="eyebrow">Whiteboard prompts · rehearse out loud</span>
+      <h2>System-design prompts</h2>
+      <p>Likely open-ended prompts for a senior hybrid role. Practice structuring: requirements → data → model → serving → eval → monitoring.</p>
+    </div>
+    <div class="flash-grid">
+      <div class="flash"><div class="ft" style="color:var(--vision)">Design a ship-detection pipeline over global SAR</div><div class="fa">Tiling &amp; overlap, speckle handling, OBB detector, geo-stitching/dedup, confidence calibration, throughput at scale, eval by size &amp; region, drift monitoring.</div></div>
+      <div class="flash"><div class="ft" style="color:var(--agentic)">Design a production graph RAG over analyst reports</div><div class="fa">Ingestion + entity/relation extraction, entity resolution, hybrid graph+vector retrieval, local vs global search, caching, faithfulness eval, incremental re-indexing.</div></div>
+      <div class="flash"><div class="ft" style="color:var(--agentic)">Design an agent that turns detections into reports</div><div class="fa">Detector-as-tool + RAG-as-tool, structured outputs, step/budget caps, human review gate, trajectory eval, cost/latency budget, failure taxonomy.</div></div>
+      <div class="flash"><div class="ft" style="color:var(--spine)">Design demand forecasting at enterprise scale</div><div class="fa">Hierarchical series, feature store, GBT vs TS-foundation-model, rolling backtest, MASE vs naïve, probabilistic intervals, retraining triggers on drift.</div></div>
+      <div class="flash"><div class="ft" style="color:var(--signal)">Design the eval infra that keeps agents reliable</div><div class="fa">Golden sets, CI gates, calibrated LLM judge, online A/B + guardrails, tracing, regression detection, drift alerts, on-call playbook.</div></div>
+      <div class="flash"><div class="ft" style="color:var(--vision)">Serve a detection model under latency SLA</div><div class="fa">ONNX/TensorRT, quantization, dynamic batching, Triton, GPU utilization, latency vs throughput, shadow deploy, canary.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ RAPID FIRE ============ -->
+  <section id="rapid">
+    <div class="section-head">
+      <span class="eyebrow">Last hour · out-loud drills</span>
+      <h2>Rapid-fire flashcards</h2>
+      <p>Cover the answer, say it in one breath. If you hesitate, that's a topic to revisit.</p>
+    </div>
+    <div class="flash-grid">
+      <div class="flash"><div class="ft">Speckle noise is…</div><div class="fa"><b>Multiplicative</b> interference noise in SAR — filter with Lee/Refined Lee or multi-looking.</div></div>
+      <div class="flash"><div class="ft">Why DETR needs no NMS</div><div class="fa">Bipartite (Hungarian) matching → one prediction per object at train time.</div></div>
+      <div class="flash"><div class="ft">Focal loss does what</div><div class="fa">Down-weights easy negatives so hard positives drive learning under extreme imbalance.</div></div>
+      <div class="flash"><div class="ft">mAP@0.5 vs @[.5:.95]</div><div class="fa">VOC uses a single 0.5 threshold; COCO averages IoU 0.5→0.95 — stricter.</div></div>
+      <div class="flash"><div class="ft">Retriever vs reranker</div><div class="fa">Bi-encoder = fast approximate recall; cross-encoder reranker = slow precise re-scoring of top-k.</div></div>
+      <div class="flash"><div class="ft">When graph RAG wins</div><div class="fa">Multi-hop and global/corpus-wide questions flat vector RAG can't traverse.</div></div>
+      <div class="flash"><div class="ft">CIDEr vs SPICE</div><div class="fa">CIDEr = n-gram consensus; SPICE = scene-graph semantics (objects/attributes/relations).</div></div>
+      <div class="flash"><div class="ft">POPE measures</div><div class="fa">Object hallucination in VLMs via yes/no object-presence polling.</div></div>
+      <div class="flash"><div class="ft">MASE &lt; 1 means</div><div class="fa">Your forecast beats the naïve baseline; scale-free, safe near zero.</div></div>
+      <div class="flash"><div class="ft">LoRA / QLoRA</div><div class="fa">Freeze the model, train low-rank adapters (QLoRA adds 4-bit quantization) — cheap fine-tuning.</div></div>
+      <div class="flash"><div class="ft">Judge position bias fix</div><div class="fa">Evaluate A/B both orders and average — cancels order preference.</div></div>
+      <div class="flash"><div class="ft">TS cross-validation</div><div class="fa">Rolling/expanding window — never random k-fold (leaks future).</div></div>
+      <div class="flash"><div class="ft">NDVI</div><div class="fa">(NIR − Red)/(NIR + Red) — vegetation index from multispectral bands.</div></div>
+      <div class="flash"><div class="ft">RoIAlign vs RoIPool</div><div class="fa">RoIAlign avoids quantization rounding → pixel-accurate masks in Mask R-CNN.</div></div>
+      <div class="flash"><div class="ft">RAG faithfulness ≠ correctness</div><div class="fa">Can be faithful to wrong retrieved context — eval retrieval separately.</div></div>
+      <div class="flash"><div class="ft">SAR polarizations</div><div class="fa">HH/HV/VH/VV — like SAR's spectral channels, each carries different structure info.</div></div>
+    </div>
+
+    <p class="lead-note">Scope note: I assumed Round 1 skews vision and Round 2 skews agentic — the standard split for a hybrid CV/LLM role. If you learn the actual format (e.g. one coding round + one system-design, or a take-home), tell me and I'll re-weight the hours and swap modules accordingly.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>25-hour interview prep · CV + Agentic AI Engineer</span>
+    <span class="mono">Vision · Agentic · Eval · Production — check off modules as you go</span>
+  </div>
+</footer>
+
+<script>
+  // radar-grid backdrop (static, reduced-motion aware)
+  (function () {
+    var c = document.getElementById('grid');
+    if (!c) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function draw() {
+      var p = c.parentElement, r = p.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = r.width * dpr; c.height = r.height * dpr;
+      var ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+      var cs = getComputedStyle(document.documentElement);
+      var ink = cs.getPropertyValue('--line').trim() || '#ccc';
+      ctx.clearRect(0, 0, r.width, r.height);
+      ctx.strokeStyle = ink; ctx.globalAlpha = 0.55; ctx.lineWidth = 1;
+      var step = 34;
+      for (var x = 0; x <= r.width; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, r.height); ctx.stroke(); }
+      for (var y = 0; y <= r.height; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(r.width, y); ctx.stroke(); }
+      // concentric range rings from top-right, evoking a scan
+      var cx = r.width * 0.86, cy = -20;
+      ctx.globalAlpha = 0.5;
+      var accent = cs.getPropertyValue('--signal').trim() || '#39f';
+      ctx.strokeStyle = accent;
+      for (var i = 1; i <= 6; i++) {
+        ctx.globalAlpha = 0.18 - i * 0.02;
+        ctx.beginPath(); ctx.arc(cx, cy, i * 70, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    draw();
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 120); });
+    // redraw on theme toggle
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (window.matchMedia) {
+      try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (e) {}
+    }
+  })();
+
+  // progress + persistence
+  (function () {
+    var KEY = 'cvprep-progress-v1';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-mod]'));
+    var fill = document.getElementById('pfill');
+    var pct = document.getElementById('pct');
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+    function render() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      var total = boxes.length;
+      fill.style.width = total ? (done / total * 100) + '%' : '0%';
+      pct.textContent = done + ' / ' + total + ' done';
+    }
+    boxes.forEach(function (b) {
+      var id = b.getAttribute('data-mod');
+      if (saved[id]) b.checked = true;
+      b.addEventListener('change', function () {
+        saved[id] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        render();
+      });
+    });
+    render();
+  })();
+
+  // theme toggle (self-contained to this page)
+  (function () {
+    var root = document.documentElement;
+    try { var s = localStorage.getItem('prep-theme'); if (s) root.setAttribute('data-theme', s); } catch (e) {}
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme')
+        || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('prep-theme', next); } catch (e) {}
+    });
+  })();
+
+  // password gate — cosmetic only; the page content is public on a static host
+  (function () {
+    var KEY = 'prep-unlocked';
+    var gate = document.getElementById('gate');
+    var body = document.body;
+    function unlock() { gate.style.display = 'none'; body.classList.remove('locked'); }
+    try { if (sessionStorage.getItem(KEY) === '1') unlock(); } catch (e) {}
+    var form = document.getElementById('gateForm');
+    var pw = document.getElementById('gatePw');
+    var err = document.getElementById('gateErr');
+    if (gate.style.display !== 'none') { try { pw.focus(); } catch (e) {} }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (pw.value === 'study') {
+        try { sessionStorage.setItem(KEY, '1'); } catch (e2) {}
+        unlock();
+      } else {
+        err.hidden = false; pw.value = ''; pw.focus();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
