@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The join that leaked the future — Sam McDevitt</title>
+  <meta name="description" content="A case study in building a twelve-model NCAA baseball prediction stack, finding the data leak that made it look brilliant, and reporting what it's actually worth.">
+  <meta property="og:title" content="The join that leaked the future">
+  <meta property="og:description" content="Twelve models, an XGBoost meta-learner, and a four-word SQL join that was training on the outcome it was predicting.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="https://analytics.mcdevitt.page/script.js" data-website-id="8c2cd474-ac23-48b2-a5eb-e8eed59ae5b8"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-brand" href="../index.html#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        S.&thinsp;McDevitt
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../assets/Sam-McDevitt-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+        <button class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="wu-hero">
+      <div class="container">
+        <a class="wu-back" href="../index.html#projects">← Projects</a>
+        <p class="eyebrow">Writeup · College Baseball Predictor</p>
+        <h1 class="wu-title">The join that leaked the future</h1>
+        <p class="wu-lede">
+          Twelve models, an XGBoost meta-learner, and a full season of NCAA Division I
+          baseball. The interesting part isn't the stack — it's the four-line SQL join that
+          made it look brilliant, and what the numbers say once you take it out.
+        </p>
+        <div class="wu-meta">
+          <span>8,449 games · 313 teams</span>
+          <span>Python · LightGBM · XGBoost</span>
+          <span>Live all season</span>
+        </div>
+        <div class="project-actions">
+          <a class="btn btn-primary" href="https://baseball.mcdevitt.page" target="_blank" rel="noopener">Visit live dashboard ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/sammcdsam/college-baseball-predictor" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wu-body">
+      <div class="container">
+
+        <h2>The setup</h2>
+        <p>
+          The system predicts win probability for NCAA Division I baseball games. It ingests
+          schedules, box scores, and live play-by-play from three separate providers, runs
+          twelve independent models, stacks them with an XGBoost meta-learner, and serves the
+          results from a Flask dashboard behind a Cloudflare Tunnel. Over the 2026 season it
+          graded 8,449 completed games and stored roughly 142,000 individual model predictions.
+        </p>
+        <p>
+          The twelve base models are deliberately heterogeneous rather than twelve variations
+          on one idea. Elo and a PEAR-derived composite capture team strength. Pythagorean and
+          Poisson models work from run distributions. LightGBM trains on batting features only
+          and XGBoost on pitching features only — split on purpose, so the meta-learner sees two
+          genuinely different views rather than one model's opinion twice. Then a set of
+          situational models: venue and park factors, rest and travel, and a contrarian
+          random-forest trained exclusively on games with a clear favorite, whose whole job is
+          predicting upsets.
+        </p>
+        <p>
+          The meta-learner takes fifteen features: the twelve calibrated base probabilities,
+          plus three agreement features — how many models favor the home team, their mean, and
+          the spread between the highest and lowest. That schema is fifteen features because it
+          used to be twenty-two, and the seven that got removed are the story.
+        </p>
+
+        <h2>A twelve-point gap that shouldn't have existed</h2>
+        <p>
+          In early March the meta-ensemble was scoring 65.0% accuracy on live predictions while
+          one of its own inputs — the pitching model — was scoring 72.3%. Meanwhile its
+          walk-forward training accuracy was 77.5%. A stacked ensemble underperforming a
+          component is a bad sign. A twelve-point gap between training and live performance is a
+          worse one.
+        </p>
+        <p>
+          I wrote an audit. It was thorough, and it reached the wrong conclusion.
+        </p>
+        <p>
+          The audit found something real: the meta-learner was a logistic regression over twelve
+          highly correlated inputs, and seven of its twelve coefficients had come out
+          <em>negative</em>. The model had learned, in effect, "when Elo says the home team is
+          more likely to win, predict home less often." A synthetic probe made it vivid — feed
+          all twelve models agreeing at 0.60 and the logistic regression output 1.000; feed them
+          all agreeing at 0.40 and it output 0.001. XGBoost on identical inputs gave 0.835 and
+          0.257. That's textbook multicollinearity, and stacking correlated learners with an
+          unregularized linear model is how you get it.
+        </p>
+        <p>
+          So I switched the meta-learner to XGBoost, and I attributed the remaining gap to
+          cohort effects — early-season games really are easier to predict, and the training
+          window was weighted toward them. The audit's own summary line was "no bugs found."
+        </p>
+        <p>The next morning I found the bug.</p>
+
+        <h2>Four joins to tables with no date</h2>
+        <p>
+          The meta-learner's training query pulled historical games and joined in context
+          features:
+        </p>
+        <div class="wu-pre"><code>LEFT JOIN elo_ratings   eh ON g.home_team_id = eh.team_id
+LEFT JOIN pear_ratings  ph ON g.home_team_id = ph.team_id
+LEFT JOIN team_rpi      rh ON g.home_team_id = rh.team_id
+LEFT JOIN teams         th ON g.home_team_id = th.id   -- th.current_rank</code></div>
+        <p>
+          Every one of those is a <strong>current-state table with no date dimension</strong>.
+          <code>elo_ratings</code> holds each team's rating right now. Not their rating in March.
+          Not their rating before the game in question. Now.
+        </p>
+        <p>
+          So a training row for a game played on February 20th was being labeled with the team's
+          end-of-season Elo — a number computed from a season that includes the very game being
+          predicted. The features encoded the outcome. Seven features came out:
+          <code>elo_diff</code>, <code>pear_diff</code>, <code>rpi_diff</code>,
+          <code>wp_diff</code>, and three ranking flags.
+        </p>
+        <p class="wu-pull">
+          The model wasn't predicting games. For every historical row, it was being told how the
+          season turned out and asked to guess who won.
+        </p>
+        <p>
+          This is the failure mode that makes data leakage genuinely dangerous rather than merely
+          embarrassing. It doesn't announce itself. There's no exception, no null, no obviously
+          impossible number. It produces a model that looks excellent in every offline
+          measurement and mediocre in production, and the gap between those two is exactly the
+          amount of leakage — which is why the twelve-point train/live discrepancy was the
+          symptom, and why I initially explained it away as cohort composition.
+        </p>
+
+        <h2>Making it impossible to reintroduce</h2>
+        <p>
+          Removing the joins was ten minutes. Making sure they couldn't come back was the actual
+          work, and it took three separate mechanisms.
+        </p>
+        <p>
+          <strong>Provenance tagging.</strong> Every stored prediction records how it was
+          produced: <code>live</code> (generated pregame on the day), <code>refresh</code>
+          (regenerated pregame with updated inputs), or <code>backfill</code> (generated after
+          the fact). Backfill exists because I added the venue, rest/travel, and upset models
+          mid-season and had to run them across history to have any training signal — a
+          completely legitimate operation that produces rows which must never be trained on. The
+          provenance system was born from needing to add models mid-season without poisoning the
+          training set.
+        </p>
+        <p>
+          <strong>A timestamp cutoff.</strong> Tagging isn't sufficient, because a
+          <code>refresh</code> can legitimately run at any time. So the training query also
+          requires that <code>predicted_at</code> precede first pitch by at least five minutes.
+          A prediction made during a game is excluded whatever its tag says.
+        </p>
+        <p>
+          <strong>A test that reads the source code.</strong> The one I'd point at in a code
+          review:
+        </p>
+        <div class="wu-pre"><code>source = inspect.getsource(MetaEnsemble._extract_training_data)
+assert "elo_ratings"  not in source
+assert "pear_ratings" not in source
+assert "team_rpi"     not in source
+assert "current_rank" not in source</code></div>
+        <p>
+          It's a blunt instrument and I'd normally object to a test that greps an implementation.
+          But the thing being protected isn't a behavior I can assert on outputs — a leaky model
+          produces perfectly well-formed probabilities. The only observable difference is that
+          they're too good. Testing the shape of the query is the only place the invariant is
+          actually checkable, and the failure it prevents is one that took me a month to notice
+          the first time.
+        </p>
+        <p>
+          The same filter is imported by the evaluation harness and the replay benchmark, so
+          training, evaluation, and reporting all define "legitimate pregame prediction"
+          identically. Getting that wrong in the other direction — evaluating on a cleaner cohort
+          than you trained on — is its own flattering bug.
+        </p>
+
+        <h2>What it's actually worth</h2>
+        <p>
+          Here's where I have to be careful, because there's a number in this project's history
+          that looks fantastic and doesn't mean what it appears to.
+        </p>
+        <p>
+          The immediate post-fix replay showed accuracy going from 64.8% to 77.8%, Brier from
+          0.231 to 0.155, over a 634-game cohort. Every one of those figures is real, and I'd
+          still hesitate to lead with any of them. Three reasons. The baseline isn't a naive
+          predictor — it's the <em>old leaky ensemble's</em> stored predictions, so the comparison
+          measures repair, not skill. The cohort is a fourteen-day window, not a season. And most
+          importantly the candidate model is scored on games that are in its own training set,
+          because the production meta-learner refits on all graded data nightly. A large accuracy
+          jump on your own training data is the expected shape of that setup, not evidence.
+        </p>
+        <p>
+          The honest number is the forward one. Restricted to games played after the fix, on the
+          leak-safe cohort, out-of-sample at the time each prediction was made:
+        </p>
+        <div class="wu-table-wrap">
+          <table class="wu-table">
+            <caption>Full season, leak-safe cohort, 2026-02-18 → 2026-07-09. ECE is expected calibration error — lower is better.</caption>
+            <thead>
+              <tr><th>Model</th><th class="num">n</th><th class="num">Accuracy</th><th class="num">Brier</th><th class="num">ECE</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>meta_ensemble</th><td class="num">6,558</td><td class="num">0.6214</td><td class="num">0.2285</td><td class="num good">0.0194</td></tr>
+              <tr><th>pear</th><td class="num">6,485</td><td class="num">0.6276</td><td class="num">0.2261</td><td class="num">0.0199</td></tr>
+              <tr><th>elo</th><td class="num">7,287</td><td class="num">0.6243</td><td class="num">0.2274</td><td class="num">0.0196</td></tr>
+              <tr><th>upset</th><td class="num">5,955</td><td class="num">0.6272</td><td class="num">0.2297</td><td class="num">0.0204</td></tr>
+              <tr><th>xgboost</th><td class="num">7,285</td><td class="num">0.5716</td><td class="num">0.2443</td><td class="num">0.0270</td></tr>
+              <tr><th>venue</th><td class="num">5,955</td><td class="num">0.5735</td><td class="num">0.2448</td><td class="num">0.0312</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Twelve models and a meta-learner produce 62.1% accuracy. Plain Elo produces 62.4%.
+          <strong>The ensemble does not beat one of its own simplest inputs on accuracy</strong>,
+          and I'd rather say that plainly than bury it.
+        </p>
+        <p>
+          The benchmark explains why, in its own correlation table. The meta-learner correlates
+          with PEAR at r=0.83 and with Elo at r=0.81; Elo and the upset model correlate at 0.91.
+          Stacking extracts value from disagreement, and these models mostly agree. There isn't
+          twelve models' worth of independent signal here — there are maybe two or three ideas
+          wearing twelve hats.
+        </p>
+        <p>
+          The disagreement analysis sharpens it further. When the meta-learner agrees with PEAR
+          it's right about 64% of the time. When it <em>disagrees</em> with PEAR, it's right
+          47.9% of the time — worse than a coin flip. The ensemble's deviations from its best
+          inputs are not just unprofitable, they're actively negative. That's a more useful
+          finding than any headline accuracy figure, and it points at a specific fix: the stack
+          needs genuinely uncorrelated signal, not more variations on team strength.
+        </p>
+        <p>
+          What the rebuild did win, unambiguously, is <strong>calibration</strong>. Expected
+          calibration error of 0.0194 across 6,558 games — the best of any model in the system.
+          When it says 70%, it happens about 70% of the time. For anything downstream that
+          consumes a probability rather than a pick, that's the property that actually matters,
+          and it's the one the leak was destroying most badly.
+        </p>
+
+        <div class="wu-note">
+          <h4>Still broken, and I know where</h4>
+          <p>
+            The as-of discipline described above is enforced at the meta-learner layer. It is
+            <em>not</em> enforced in the base-model feature builders — the LightGBM and XGBoost
+            feature code still reads <code>elo_ratings</code>, <code>team_batting_quality</code>,
+            and <code>ncaa_team_stats</code> without a date filter. Their walk-forward folds are
+            chronologically ordered, but each row's team-quality features are end-of-season
+            values.
+          </p>
+          <p>
+            It's the same class of bug, one layer down. The infrastructure to fix it already
+            exists and runs nightly — snapshot tables capture team quality and Elo as of each
+            date — and nothing currently reads them. That's the top of the list for next season.
+            It's also, I suspect, part of why the two GBM models underperform their siblings.
+          </p>
+        </div>
+
+        <h2>The parts that were just engineering</h2>
+        <p>
+          Two other pieces are worth mentioning briefly because they're where most of the actual
+          hours went.
+        </p>
+        <p>
+          <strong>Live ingestion is a three-provider cascade.</strong> ESPN's FastCast WebSocket
+          covers 100% of games but only gives score and inning. StatBroadcast covers about 65%
+          and gives full play-by-play, count, base runners, and current batter/pitcher.
+          SIDEARM covers 10–15% with similar depth. They're merged into a single game-state
+          record with source-prefixed fields so they can't clobber each other, and the dashboard
+          reads them in priority order. StatBroadcast's payloads are nominally encrypted; they
+          are base64 over ROT13.
+        </p>
+        <p>
+          <strong>Live win probability isn't a machine-learning model at all.</strong> It's an
+          analytic Poisson convolution over the 24-state run-expectancy matrix, scaled for
+          college scoring (about 12.9 runs per game against MLB's 9.0), taking the pregame
+          ensemble probability as its only team-strength input. Given a base-out state and a
+          score, it computes the distribution of remaining runs for both teams directly. A
+          learned model would need in-game training data I don't have, and the closed-form
+          version is exactly calibrated by construction, instantly explainable, and has no
+          failure mode where it confidently predicts something impossible.
+        </p>
+
+        <h2>What I'd take from it</h2>
+        <p>
+          The predictive result is modest. A carefully-built twelve-model stack matched a rating
+          system from 1960, which is a real finding about the ceiling of team-strength features
+          in a sport with 56-game seasons and enormous roster turnover.
+        </p>
+        <p>
+          The methodological result is the one I'd actually defend. The gap between the leaky
+          model and the clean one was thirteen points of apparent accuracy — and every one of
+          those points was fake. If I'd shipped the version with the joins in it, I'd have had a
+          model that looked better than anything published, right up until it had to predict a
+          game that hadn't happened yet. The discipline that catches that isn't cleverness; it's
+          provenance on every row, a cutoff that doesn't trust tags, a test that fails when the
+          query changes shape, and a willingness to publish 62.1% when 77.8% was available.
+        </p>
+
+        <div class="wu-foot">
+          <p>Sam McDevitt · Nashville, TN</p>
+          <div class="project-actions">
+            <a class="btn btn-ghost" href="../index.html#projects">← All projects</a>
+            <a class="btn btn-ghost" href="secure-medical-rag.html">← Previous writeup</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Sam McDevitt</p>
+      <p class="footer-note">Designed &amp; built by hand — no template.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
